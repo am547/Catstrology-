@@ -1,26 +1,285 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="scroll-smooth">
   <head>
-    <title>Haikus for Mona</title>
-    <link href="/css/main.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="Haikus for Mona">
-    <meta property="og:description" content="Some of the best haikus you'll ever read about our rescue dog June">
-    <meta property="og:image" content="/images/sunlight.jpg">
+    <meta name="theme-color" content="#121822">
+    <meta name="description" content="Grounded astrology and tarot for self-reflection, clarity, and healthy boundaries.">
+    <meta property="og:title" content="Stillwater &amp; Sky — Grounded Astrology &amp; Tarot">
+    <meta property="og:description" content="Thoughtful transit notes, interactive tarot spreads, and spacious personal readings.">
+    <title>Stillwater &amp; Sky — Grounded Astrology &amp; Tarot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              midnight: '#121822',
+              slateDeep: '#1A2230',
+              slateCard: '#222C3D',
+              cream: '#F6F2EA',
+              creamSoft: '#EDE6D8',
+              parchment: '#FAF8F4',
+              goldMuted: '#C5A059',
+              goldLight: '#DEC184',
+              sage: '#7A9183',
+              sageDark: '#5B7063',
+              ink: '#1E2530',
+              inkMuted: '#535D6B'
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
+    <link href="/css/main.css" rel="stylesheet">
+    <script src="/js/main.js" defer></script>
   </head>
-  <body>
-    <h1>Haikus for Mona</h1>
-    <div>
-      <% for(var i=0; i < haikus.length; i++) { %>
-        <img
-          class="mona-images"
-          src="images/<%= haikus[i].image %>" />
-        <div 
-          class="haiku-containers">
-          <p 
-            class="haikus"
-          ><%- haikus[i].text %></p>
-        </div>
-      <% } %>
+  <body class="bg-cream text-ink font-sans antialiased selection:bg-goldMuted/30 selection:text-midnight">
+    <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-midnight text-cream border border-goldMuted/40 px-4 py-3 shadow-xl">
+      <div class="flex items-center gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-goldMuted shrink-0" aria-hidden="true"></span>
+        <p id="toastText" class="text-sm leading-snug"></p>
+      </div>
     </div>
+
+    <header class="sticky top-0 z-40 bg-midnight/95 backdrop-blur-md border-b border-cream/10 text-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <a href="#top" class="flex items-center gap-3 group" aria-label="Stillwater and Sky home">
+            <span class="w-9 h-9 rounded-full border border-goldMuted/60 flex items-center justify-center bg-slateDeep group-hover:border-goldMuted transition" aria-hidden="true">
+              <svg class="w-4 h-4 text-goldMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                <circle cx="18" cy="5" r="1" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span>
+              <span class="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-cream block leading-none">Stillwater &amp; Sky</span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-goldLight/80 block mt-0.5">Astrology &amp; Tarot</span>
+            </span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-7 text-sm text-cream/85" aria-label="Main navigation">
+            <a href="#about" class="hover:text-goldLight transition">About</a>
+            <a href="#spreads" class="hover:text-goldLight transition">Tarot Spreads</a>
+            <a href="#transits" class="hover:text-goldLight transition">Weekly Transits</a>
+            <a href="#readings" class="hover:text-goldLight transition">Readings &amp; Policy</a>
+            <a href="https://example.com/booking" target="_blank" rel="noopener noreferrer" class="ml-2 px-4 py-2 rounded-lg bg-goldMuted text-midnight font-medium hover:bg-goldLight transition shadow-sm">Book a Session</a>
+          </nav>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2.5 rounded-lg border border-cream/15 text-cream hover:bg-slateDeep">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+        <nav id="mobileMenu" class="hidden md:hidden pb-5 pt-2 border-t border-cream/10 space-y-2" aria-label="Mobile navigation">
+          <a href="#about" class="block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-slateDeep">About</a>
+          <a href="#spreads" class="block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-slateDeep">Tarot Spreads</a>
+          <a href="#transits" class="block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-slateDeep">Weekly Transits</a>
+          <a href="#readings" class="block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-slateDeep">Readings &amp; Policy</a>
+          <div class="pt-2 px-3">
+            <a href="https://example.com/booking" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2.5 rounded-lg bg-goldMuted text-midnight font-medium hover:bg-goldLight transition">Book a Session</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="celestial-bg text-cream py-16 sm:py-24 lg:py-28 border-b border-goldMuted/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slateDeep/90 border border-goldMuted/35 text-xs uppercase tracking-[0.18em] text-goldLight mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true"></span>
+            <span>Reflective Practice · No Fear-Mongering</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-cream max-w-4xl mx-auto">
+            Grounded astrology and tarot for self-reflection, clarity, and healthy boundaries.
+          </h1>
+          <p class="mt-6 text-base sm:text-lg text-cream/80 max-w-2xl mx-auto leading-relaxed font-light">
+            Thoughtful transit breakdowns, structured tarot spreads, and spacious personal readings designed to support steady pacing and self-trust—never fortune-telling or panic.
+          </p>
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#spreads" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-goldMuted text-midnight font-medium hover:bg-goldLight transition shadow-lg shadow-black/20">Explore Interactive Spreads</a>
+            <a href="https://example.com/booking" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slateDeep/90 text-cream border border-cream/25 hover:border-goldMuted/70 hover:bg-slateCard transition">Book a Reading</a>
+          </div>
+          <div id="about" class="mt-16 pt-12 border-t border-cream/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <article class="rounded-2xl bg-slateDeep/70 border border-cream/10 p-6">
+              <h2 class="text-goldMuted font-serif text-lg font-semibold mb-1.5">01. Pacing Over Urgency</h2>
+              <p class="text-sm text-cream/75 leading-relaxed">Transits and cards are framed as weather checks—helping you spot where you are rushing a conversation or carrying self-imposed pressure.</p>
+            </article>
+            <article class="rounded-2xl bg-slateDeep/70 border border-cream/10 p-6">
+              <h2 class="text-goldMuted font-serif text-lg font-semibold mb-1.5">02. Agency &amp; Boundaries</h2>
+              <p class="text-sm text-cream/75 leading-relaxed">Cards highlight what is within your control right now, clarifying where a kind, direct boundary protects your energy.</p>
+            </article>
+            <article class="rounded-2xl bg-slateDeep/70 border border-cream/10 p-6">
+              <h2 class="text-goldMuted font-serif text-lg font-semibold mb-1.5">03. Structured Inquiry</h2>
+              <p class="text-sm text-cream/75 leading-relaxed">From focused 3-card check-ins to 7-card horseshoe layouts, every spread pairs symbolic insight with concrete journaling prompts.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="spreads" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-10">
+            <span class="text-xs uppercase tracking-[0.2em] text-sageDark font-semibold">Interactive Spread Explorer</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-midnight mt-2">Pull &amp; Study a Grounded Spread</h2>
+            <p class="mt-3 text-inkMuted text-sm sm:text-base leading-relaxed">Switch between a focused 3-Card Check-In and the 7-Card Horseshoe Spread. Draw a sample Rider-Waite-Smith-inspired pull or select any position to inspect its structural role and journaling prompt.</p>
+          </div>
+
+          <div class="rounded-2xl bg-parchment border border-midnight/10 p-4 sm:p-5 shadow-sm mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="inline-flex rounded-xl bg-creamSoft p-1.5 border border-midnight/10 self-start w-full sm:w-auto" role="group" aria-label="Spread layout">
+                <button id="btnMode3" type="button" aria-pressed="true" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg text-sm font-medium transition bg-midnight text-cream shadow-sm">3-Card Check-In</button>
+                <button id="btnMode7" type="button" aria-pressed="false" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg text-sm font-medium transition text-inkMuted hover:text-midnight">7-Card Horseshoe</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-cream border border-midnight/10 cursor-pointer select-none text-sm text-ink">
+                  <input id="clarifierToggle" type="checkbox" class="w-4 h-4 accent-midnight rounded">
+                  <span>Include Clarifier Card</span>
+                </label>
+                <button id="drawButton" type="button" class="px-5 py-2.5 rounded-xl bg-midnight text-cream text-sm font-medium hover:bg-slateDeep transition shadow-sm flex items-center gap-2">
+                  <svg class="w-4 h-4 text-goldMuted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                  </svg>
+                  <span>Draw Sample Reading</span>
+                </button>
+                <button id="resetButton" type="button" class="px-4 py-2.5 rounded-xl border border-midnight/20 text-ink text-sm font-medium hover:bg-creamSoft transition">Reset Spread</button>
+              </div>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-midnight/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-inkMuted">
+              <p id="spreadDescriptionText"><strong class="text-midnight">3-Card Check-In:</strong> A quick weekly reset mapping where to focus, what to release, and one steady next step.</p>
+              <span class="text-xs font-medium text-sageDark shrink-0">Select a card slot to inspect</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+            <section class="xl:col-span-7 rounded-2xl bg-midnight text-cream p-5 sm:p-7 border border-goldMuted/25 shadow-lg" aria-label="Tarot spread board">
+              <div class="flex items-center justify-between mb-5 pb-3 border-b border-cream/10">
+                <div>
+                  <h3 id="boardTitle" class="font-serif text-xl sm:text-2xl text-cream font-semibold">3-Card Weekly Check-In</h3>
+                  <p id="boardStatus" class="text-xs text-cream/65 mt-0.5">Select a position or draw a sample pull.</p>
+                </div>
+                <span class="text-[11px] uppercase tracking-widest text-goldLight/80 px-2.5 py-1 rounded-md bg-slateDeep border border-goldMuted/25">Sample Deck</span>
+              </div>
+              <div id="spreadBoardContainer" class="spread-board" aria-live="polite"></div>
+            </section>
+
+            <aside class="xl:col-span-5 rounded-2xl bg-parchment border border-midnight/12 p-6 sm:p-7 xl:sticky xl:top-24" aria-labelledby="inspectorPositionTitle">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="inspectorBadge" class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-sage/20 text-sageDark">Position 1</span>
+                <span class="text-xs text-inkMuted">Sample tarot archetypes</span>
+              </div>
+              <h3 id="inspectorPositionTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-midnight">Where to Focus Your Energy</h3>
+              <p id="inspectorPositionDesc" class="mt-2 text-sm text-inkMuted leading-relaxed">What deserves steady, unhurried attention right now—without trying to solve everything at once.</p>
+              <div class="mt-5 p-5 rounded-xl bg-cream border border-midnight/10">
+                <div id="inspectorCardEmpty">
+                  <p class="text-sm text-inkMuted italic">No card drawn in this slot yet. Draw a sample reading above, or use the position prompt to pull from your own physical deck.</p>
+                </div>
+                <div id="inspectorCardFilled" class="hidden">
+                  <div class="flex items-baseline justify-between gap-2 border-b border-midnight/10 pb-2.5 mb-3">
+                    <h4 id="inspectorCardName" class="font-serif text-2xl font-semibold text-midnight"></h4>
+                    <span id="inspectorCardArcana" class="text-xs uppercase tracking-wider text-goldMuted font-semibold"></span>
+                  </div>
+                  <p id="inspectorCardMeaning" class="text-sm text-ink leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="mt-5 p-4 rounded-xl bg-sage/12 border border-sage/30">
+                <div class="text-xs uppercase tracking-wider font-semibold text-sageDark mb-1">Journaling Prompt</div>
+                <p id="inspectorPrompt" class="text-sm text-midnight italic leading-relaxed">“What one commitment or area of care feels most worthy of my steady presence this week?”</p>
+              </div>
+            </aside>
+          </div>
+          <p class="mt-5 text-xs text-inkMuted text-center">These sample pulls are for reflection and creative inquiry, not prediction or professional advice.</p>
+        </div>
+      </section>
+
+      <section id="transits" class="py-16 sm:py-24 bg-creamSoft/70 border-y border-midnight/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-sageDark font-semibold">Weekly Transit Notes · Western Tropical</span>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-midnight mt-2">December 21–27: Rooting Down &amp; Checking Capacity</h2>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-parchment border border-midnight/10 text-xs text-inkMuted self-start">
+              <span class="w-2 h-2 rounded-full bg-goldMuted" aria-hidden="true"></span>
+              <span>Theme: Pacing, Communication &amp; Boundaries</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <article class="rounded-2xl bg-parchment border border-midnight/10 p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-goldMuted">Monday, Dec 21</span>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-creamSoft text-inkMuted">Seasonal Shift</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-midnight">Sun enters Capricorn (Winter Solstice)</h3>
+                <p class="mt-2.5 text-sm sm:text-base text-ink/90 leading-relaxed">The solstice shift turns collective focus toward long-term structure, pacing, and realistic priorities. Instead of rushing to tie up every loose end before the calendar turns, choose the one or two commitments that truly deserve your steadiness—and give the rest permission to wait.</p>
+              </article>
+              <article class="rounded-2xl bg-parchment border border-midnight/10 p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-goldMuted">Wednesday, Dec 23</span>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-creamSoft text-inkMuted">Emotional Check-In</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-midnight">Mercury trine Jupiter &amp; Full Moon in Cancer</h3>
+                <p class="mt-2.5 text-sm sm:text-base text-ink/90 leading-relaxed">A warm, expressive midweek combination. Conversations flow more naturally when you speak from lived experience rather than rehearsed scripts, while the Cancer Full Moon highlights home, emotional safety, and where your nervous system needs quiet and space.</p>
+              </article>
+            </div>
+            <aside class="lg:col-span-5 rounded-2xl bg-midnight text-cream p-6 sm:p-7 border border-goldMuted/20">
+              <span class="text-xs uppercase tracking-[0.18em] text-goldLight">A steady practice</span>
+              <h3 class="font-serif text-3xl font-semibold mt-2">A weather report, not a verdict.</h3>
+              <p class="mt-3 text-sm text-cream/75 leading-relaxed">Astrology can offer a language for noticing patterns and timing. It does not remove your agency or determine what another person will do.</p>
+              <div class="mt-6 border-t border-cream/10 pt-5">
+                <p class="font-serif text-xl text-goldLight italic">“What would feel supportive if I let this conversation unfold at a human pace?”</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="readings" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-10">
+            <span class="text-xs uppercase tracking-[0.2em] text-sageDark font-semibold">Readings &amp; Policy</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-midnight mt-2">Space for your own insight</h2>
+            <p class="mt-3 text-inkMuted leading-relaxed">Readings are collaborative and reflective. You set the pace, choose what to explore, and remain the authority on your life.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article class="rounded-2xl bg-parchment border border-midnight/10 p-6">
+              <h3 class="font-serif text-2xl font-semibold text-midnight">3-Card Written Check-In</h3>
+              <p class="mt-2 text-sm text-inkMuted leading-relaxed">A focused written reflection for a specific question, with prompts to help you identify one grounded next step.</p>
+            </article>
+            <article class="rounded-2xl bg-parchment border border-midnight/10 p-6">
+              <h3 class="font-serif text-2xl font-semibold text-midnight">7-Card Horseshoe Deep Dive</h3>
+              <p class="mt-2 text-sm text-inkMuted leading-relaxed">A spacious look at context, resources, obstacles, and possible approaches—without treating any outcome as fixed.</p>
+            </article>
+            <article class="rounded-2xl bg-parchment border border-midnight/10 p-6">
+              <h3 class="font-serif text-2xl font-semibold text-midnight">Clear, caring boundaries</h3>
+              <p class="mt-2 text-sm text-inkMuted leading-relaxed">Readings are not a substitute for medical, legal, financial, or mental-health care. No fear-based claims, guaranteed predictions, or third-party mind-reading.</p>
+            </article>
+          </div>
+          <div class="mt-8 rounded-2xl bg-slateDeep text-cream p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Interested in a reading?</h3>
+              <p class="mt-1 text-sm text-cream/70">Booking link placeholder: replace <code class="text-goldLight">https://example.com/booking</code> with your scheduling page.</p>
+            </div>
+            <a href="https://example.com/booking" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center px-6 py-3 rounded-xl bg-goldMuted text-midnight font-medium hover:bg-goldLight transition shrink-0">Book a Session</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-midnight text-cream border-t border-goldMuted/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-cream/65">
+        <p class="font-serif text-lg text-cream">Stillwater &amp; Sky</p>
+        <p>For reflection and self-inquiry; not professional advice.</p>
+      </div>
+    </footer>
+  </body>
 </html>
